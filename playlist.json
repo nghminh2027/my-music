@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "title": "Về Xứ Nghệ Cùng Em",
+    "artist": "Đang cập nhật",
+    "audio_url": "https://nghminh2027.github.io/my-music/V%E1%BB%81%20X%E1%BB%A9%20Ngh%E1%BB%87%20C%C3%B9ng%20Em.mp3",
+    "cover_url": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=500"
+  },
+  {
+    "id": 2,
+    "title": "Tình Lựa Duyên Trăng",
+    "artist": "Đang cập nhật",
+    "audio_url": "https://nghminh2027.github.io/my-music/T%C3%ACnh%20L%E1%BB%B1a%20Duy%C3%AAn%20Tr%C4%83ng.mp3",
+    "cover_url": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500"
+  },
+  {
+    "id": 3,
+    "title": "Tìm Em Câu Ví Sông Lam",
+    "artist": "Đang cập nhật",
+    "audio_url": "https://nghminh2027.github.io/my-music/T%C3%ACm%20Em%20C%C3%A2u%20V%C3%AD%20S%C3%B4ng%20Lam.mp3",
+    "cover_url": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500"
+  },
+  {
+    "id": 4,
+    "title": "Lỡ hẹn với dòng Lam",
+    "artist": "Đang cập nhật",
+    "audio_url": "https://nghminh2027.github.io/my-music/L%E1%BB%A1%20h%E1%BA%B9n%20v%E1%BB%9Bi%20d%C3%B2ng%20Lam.mp3",
+    "cover_url": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500"
+  },
+  {
+    "id": 5,
+    "title": "Hết Giận Rồi Thương",
+    "artist": "Đang cập nhật",
+    "audio_url": "https://nghminh2027.github.io/my-music/H%E1%BA%BFt%20Gi%E1%BA%ADn%20R%E1%BB%93i%20Th%C6%B0%C6%A1ng.mp3",
+    "cover_url": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=500"
+  },
+  {
+    "id": 6,
+    "title": "Hẹn Hò Đêm Trăng",
+    "artist": "Đang cập nhật",
+    "audio_url": "https://nghminh2027.github.io/my-music/H%E1%BA%B9n%20H%C3%B2%20%C4%90%C3%AAm%20Tr%C4%83ng.mp3",
+    "cover_url": "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=500"
+  },
+  {
+    "id": 7,
+    "title": "Em Yêu Anh Như Yêu Câu Ví Dặm",
+    "artist": "Đang cập nhật",
+    "audio_url": "https://nghminh2027.github.io/my-music/Em%20Y%C3%AAu%20Anh%20Nh%C6%B0%20Y%C3%AAu%20C%C3%A2u%20V%C3%AD%20D%E1%BA%B7m.mp3",
+    "cover_url": "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=500"
+  },
+  {
+    "id": 8,
+    "title": "Duyên Quê",
+    "artist": "Đang cập nhật",
+    "audio_url": "https://nghminh2027.github.io/my-music/Duy%C3%AAn%20Qu%C3%AA.mp3",
+    "cover_url": "https://images.unsplash.com/photo-1507838153414-b4b713384a76?w=500"
+  },
+  {
+    "id": 9,
+    "title": "Đừng Trách Câu Ví Dặm",
+    "artist": "Đang cập nhật",
+    "audio_url": "https://nghminh2027.github.io/my-music/%C4%90%E1%BB%ABng%20Tr%C3%A1ch%20C%C3%A2u%20V%C3%AD%20D%E1%BA%B7m.mp3",
+    "cover_url": "https://images.unsplash.com/photo-1510915310782-d51c3f352e4f?w=500"
+  },
+  {
+    "id": 10,
+    "title": "Đi Tìm Câu Hát Lý Thương Nhau",
+    "artist": "Đang cập nhật",
+    "audio_url": "https://nghminh2027.github.io/my-music/%C4%90i%20T%C3%ACm%20C%C3%A2u%20H%C3%A1t%20L%C3%BD%20Th%C6%B0%C6%A1ng%20Nhau.mp3",
+    "cover_url": "https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=500"
+  },
+  {
+    "id": 11,
+    "title": "Áo hoa",
+    "artist": "Trần Quang Lộc",
+    "audio_url": "https://nghminh2027.github.io/my-music/%C3%81o%20hoa%20(Tr%E1%BA%A7n%20Quang%20L%E1%BB%99c).mp3",
+    "cover_url": "https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=500"
+  }
+]
