@@ -1,0 +1,64 @@
+name: Auto Update Playlist
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-playlist:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate playlist.json from mp3 files
+        run: |
+          node -e '
+          const fs = require("fs");
+          const path = require("path");
+
+          const user = "nghminh2027";
+          const repo = "my-music";
+          const baseUrl = `https://${user}.github.io/${repo}/`;
+          const covers = [
+            "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=500",
+            "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500",
+            "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500",
+            "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500"
+          ];
+
+          const files = fs.readdirSync(".")
+            .filter(f => f.toLowerCase().endsWith(".mp3"))
+            .sort((a, b) => a.localeCompare(b, "vi"));
+
+          const playlist = files.map((file, idx) => {
+            const rawName = file.replace(/\.mp3$/i, "");
+            const matchParen = rawName.match(/^(.*?)\s*\((.*?)\)\s*$/);
+            const title = matchParen ? matchParen[1].trim() : rawName.trim();
+            const artist = matchParen ? matchParen[2].trim() : "Đang cập nhật";
+
+            return {
+              id: idx + 1,
+              title,
+              artist,
+              audio_url: baseUrl + encodeURIComponent(file),
+              cover_url: covers[idx % covers.length]
+            };
+          });
+
+          fs.writeFileSync("playlist.json", JSON.stringify(playlist, null, 2) + "\n", "utf8");
+          '
+
+      - name: Commit updated playlist.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add playlist.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: auto update playlist.json"
+            git push
+          fi
