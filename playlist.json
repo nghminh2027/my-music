@@ -64,23 +64,30 @@
   },
   {
     "id": 10,
-    "title": "Tìm Em Câu Ví Sông Lam",
-    "artist": "Đang cập nhật",
-    "audio_url": "https://nghminh2027.github.io/my-music/T%C3%ACm%20Em%20C%C3%A2u%20V%C3%AD%20S%C3%B4ng%20Lam.mp3",
+    "title": "Ta Thấy Gì Trong Đêm",
+    "artist": "Music Home Mùa 3",
+    "audio_url": "https://nghminh2027.github.io/my-music/Ta%20Th%E1%BA%A5y%20G%C3%AC%20Trong%20%C4%90%C3%AAm%20(Music%20Home%20M%C3%B9a%203).mp3",
     "cover_url": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500"
   },
   {
     "id": 11,
-    "title": "Tình Lựa Duyên Trăng",
+    "title": "Tìm Em Câu Ví Sông Lam",
     "artist": "Đang cập nhật",
-    "audio_url": "https://nghminh2027.github.io/my-music/T%C3%ACnh%20L%E1%BB%B1a%20Duy%C3%AAn%20Tr%C4%83ng.mp3",
+    "audio_url": "https://nghminh2027.github.io/my-music/T%C3%ACm%20Em%20C%C3%A2u%20V%C3%AD%20S%C3%B4ng%20Lam.mp3",
     "cover_url": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500"
   },
   {
     "id": 12,
+    "title": "Tình Lựa Duyên Trăng",
+    "artist": "Đang cập nhật",
+    "audio_url": "https://nghminh2027.github.io/my-music/T%C3%ACnh%20L%E1%BB%B1a%20Duy%C3%AAn%20Tr%C4%83ng.mp3",
+    "cover_url": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500"
+  },
+  {
+    "id": 13,
     "title": "Về Xứ Nghệ Cùng Em",
     "artist": "Đang cập nhật",
     "audio_url": "https://nghminh2027.github.io/my-music/V%E1%BB%81%20X%E1%BB%A9%20Ngh%E1%BB%87%20C%C3%B9ng%20Em.mp3",
-    "cover_url": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500"
+    "cover_url": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=500"
   }
 ]
