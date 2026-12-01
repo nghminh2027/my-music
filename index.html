@@ -9,6 +9,10 @@
     .player-box { background: #1e293b; padding: 20px; border-radius: 16px; text-align: center; margin-bottom: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
     .player-box img { width: 160px; height: 160px; border-radius: 12px; object-fit: cover; margin-bottom: 12px; }
     audio { width: 100%; margin-top: 16px; }
+    .controls-extra { display: flex; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .btn-mode { background: #334155; color: #e2e8f0; border: 1px solid #475569; padding: 8px 14px; border-radius: 999px; font-size: 13px; cursor: pointer; transition: 0.2s; }
+    .btn-mode:hover { background: #475569; }
+    .btn-mode.active { background: #0284c7; border-color: #38bdf8; color: #ffffff; font-weight: 600; }
     .song-item { display: flex; align-items: center; gap: 14px; padding: 12px; background: #1e293b; border-radius: 12px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
     .song-item:hover, .song-item.active { background: #334155; border-left: 4px solid #38bdf8; }
     .song-item img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; }
@@ -22,13 +26,23 @@
     <h2 id="now-title" style="margin: 4px 0;">Chọn bài hát</h2>
     <div id="now-artist" class="artist">---</div>
     <audio id="audio" controls></audio>
+    <div class="controls-extra">
+      <button id="btn-shuffle" class="btn-mode" onclick="toggleShuffle()">🔀 Ngẫu nhiên: Tắt</button>
+      <button id="btn-repeat" class="btn-mode active" onclick="cycleRepeat()">🔁 Liên tục: Tất cả</button>
+    </div>
   </div>
   <div id="list"></div>
 
   <script>
     let songs = [];
     let currentIndex = 0;
+    let isShuffle = false;
+    // repeatMode: 'all' (lặp cả danh sách), 'one' (lặp 1 bài), 'off' (không lặp)
+    let repeatMode = 'all';
+
     const audio = document.getElementById('audio');
+    const btnShuffle = document.getElementById('btn-shuffle');
+    const btnRepeat = document.getElementById('btn-repeat');
 
     fetch('./playlist.json')
       .then(res => res.json())
@@ -37,6 +51,47 @@
         renderList();
         if (songs.length > 0) loadSong(0, false);
       });
+
+    function toggleShuffle() {
+      isShuffle = !isShuffle;
+      btnShuffle.classList.toggle('active', isShuffle);
+      btnShuffle.innerText = isShuffle ? '🔀 Ngẫu nhiên: Bật' : '🔀 Ngẫu nhiên: Tắt';
+    }
+
+    function cycleRepeat() {
+      if (repeatMode === 'all') {
+        repeatMode = 'one';
+        btnRepeat.classList.add('active');
+        btnRepeat.innerText = '🔂 Liên tục: 1 bài';
+      } else if (repeatMode === 'one') {
+        repeatMode = 'off';
+        btnRepeat.classList.remove('active');
+        btnRepeat.innerText = '➡️ Liên tục: Tắt';
+      } else {
+        repeatMode = 'all';
+        btnRepeat.classList.add('active');
+        btnRepeat.innerText = '🔁 Liên tục: Tất cả';
+      }
+    }
+
+    function getNextIndex() {
+      if (songs.length === 0) return 0;
+      if (songs.length === 1) return 0;
+
+      if (isShuffle) {
+        let next = Math.floor(Math.random() * songs.length);
+        // Tránh trùng ngay bài đang phát nếu danh sách có từ 2 bài trở lên
+        while (next === currentIndex) {
+          next = Math.floor(Math.random() * songs.length);
+        }
+        return next;
+      }
+
+      if (currentIndex + 1 < songs.length) {
+        return currentIndex + 1;
+      }
+      return repeatMode === 'all' ? 0 : -1;
+    }
 
     function renderList() {
       const list = document.getElementById('list');
@@ -63,7 +118,15 @@
     }
 
     audio.addEventListener('ended', () => {
-      if (currentIndex + 1 < songs.length) loadSong(currentIndex + 1, true);
+      if (repeatMode === 'one') {
+        audio.currentTime = 0;
+        audio.play();
+        return;
+      }
+      const nextIdx = getNextIndex();
+      if (nextIdx !== -1) {
+        loadSong(nextIdx, true);
+      }
     });
   </script>
 </body>
