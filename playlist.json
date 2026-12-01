@@ -50,30 +50,37 @@
   },
   {
     "id": 8,
-    "title": "Lỡ hẹn với dòng Lam",
+    "title": "Huế Và Em",
     "artist": "Đang cập nhật",
-    "audio_url": "https://nghminh2027.github.io/my-music/L%E1%BB%A1%20h%E1%BA%B9n%20v%E1%BB%9Bi%20d%C3%B2ng%20Lam.mp3",
+    "audio_url": "https://nghminh2027.github.io/my-music/Hu%E1%BA%BF%20V%C3%A0%20Em.mp3",
     "cover_url": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500"
   },
   {
     "id": 9,
-    "title": "Tìm Em Câu Ví Sông Lam",
+    "title": "Lỡ hẹn với dòng Lam",
     "artist": "Đang cập nhật",
-    "audio_url": "https://nghminh2027.github.io/my-music/T%C3%ACm%20Em%20C%C3%A2u%20V%C3%AD%20S%C3%B4ng%20Lam.mp3",
+    "audio_url": "https://nghminh2027.github.io/my-music/L%E1%BB%A1%20h%E1%BA%B9n%20v%E1%BB%9Bi%20d%C3%B2ng%20Lam.mp3",
     "cover_url": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=500"
   },
   {
     "id": 10,
-    "title": "Tình Lựa Duyên Trăng",
+    "title": "Tìm Em Câu Ví Sông Lam",
     "artist": "Đang cập nhật",
-    "audio_url": "https://nghminh2027.github.io/my-music/T%C3%ACnh%20L%E1%BB%B1a%20Duy%C3%AAn%20Tr%C4%83ng.mp3",
+    "audio_url": "https://nghminh2027.github.io/my-music/T%C3%ACm%20Em%20C%C3%A2u%20V%C3%AD%20S%C3%B4ng%20Lam.mp3",
     "cover_url": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500"
   },
   {
     "id": 11,
+    "title": "Tình Lựa Duyên Trăng",
+    "artist": "Đang cập nhật",
+    "audio_url": "https://nghminh2027.github.io/my-music/T%C3%ACnh%20L%E1%BB%B1a%20Duy%C3%AAn%20Tr%C4%83ng.mp3",
+    "cover_url": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500"
+  },
+  {
+    "id": 12,
     "title": "Về Xứ Nghệ Cùng Em",
     "artist": "Đang cập nhật",
     "audio_url": "https://nghminh2027.github.io/my-music/V%E1%BB%81%20X%E1%BB%A9%20Ngh%E1%BB%87%20C%C3%B9ng%20Em.mp3",
-    "cover_url": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500"
+    "cover_url": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500"
   }
 ]
