@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kho Nhạc Cá Nhân</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 600px; margin: 40px auto; padding: 0 20px; }
+    .player-box { background: #1e293b; padding: 20px; border-radius: 16px; text-align: center; margin-bottom: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+    .player-box img { width: 160px; height: 160px; border-radius: 12px; object-fit: cover; margin-bottom: 12px; }
+    audio { width: 100%; margin-top: 16px; }
+    .song-item { display: flex; align-items: center; gap: 14px; padding: 12px; background: #1e293b; border-radius: 12px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .song-item:hover, .song-item.active { background: #334155; border-left: 4px solid #38bdf8; }
+    .song-item img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; }
+    .title { font-weight: 600; font-size: 16px; }
+    .artist { font-size: 13px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="player-box">
+    <img id="cover" src="" alt="Cover">
+    <h2 id="now-title" style="margin: 4px 0;">Chọn bài hát</h2>
+    <div id="now-artist" class="artist">---</div>
+    <audio id="audio" controls></audio>
+  </div>
+  <div id="list"></div>
+
+  <script>
+    let songs = [];
+    let currentIndex = 0;
+    const audio = document.getElementById('audio');
+
+    fetch('./playlist.json')
+      .then(res => res.json())
+      .then(data => {
+        songs = data;
+        renderList();
+        if (songs.length > 0) loadSong(0, false);
+      });
+
+    function renderList() {
+      const list = document.getElementById('list');
+      list.innerHTML = songs.map((s, i) => `
+        <div class="song-item ${i === currentIndex ? 'active' : ''}" onclick="loadSong(${i}, true)">
+          <img src="${s.cover_url}" alt="">
+          <div>
+            <div class="title">${s.title}</div>
+            <div class="artist">${s.artist}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadSong(index, autoPlay) {
+      currentIndex = index;
+      const song = songs[index];
+      document.getElementById('cover').src = song.cover_url;
+      document.getElementById('now-title').innerText = song.title;
+      document.getElementById('now-artist').innerText = song.artist;
+      audio.src = song.audio_url;
+      renderList();
+      if (autoPlay) audio.play();
+    }
+
+    audio.addEventListener('ended', () => {
+      if (currentIndex + 1 < songs.length) loadSong(currentIndex + 1, true);
+    });
+  </script>
+</body>
+</html>
