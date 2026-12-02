@@ -106,7 +106,18 @@
         </div>
       `).join('');
     }
+function noAccent(str) {
+  return (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+}
 
+function searchSong(keyword) {
+  const q = noAccent(keyword.trim());
+  document.querySelectorAll('.song-item').forEach(item => {
+    const titleEl = item.querySelector('.title');
+    const name = titleEl ? noAccent(titleEl.innerText) : '';
+    item.style.display = (!q || name.includes(q)) ? '' : 'none';
+  });
+}
     function loadSong(index, autoPlay) {
       currentIndex = index;
       const song = songs[index];
