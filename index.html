@@ -26,6 +26,7 @@
     <h2 id="now-title" style="margin: 4px 0;">Chọn bài hát</h2>
     <div id="now-artist" class="artist">---</div>
     <audio id="audio" controls></audio>
+<input id="search-box" type="text" placeholder="🔍 Tìm tên bài hát..." oninput="searchSong(this.value)" style="width:100%;box-sizing:border-box;padding:10px 14px;margin-bottom:14px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font-size:15px;">
     <div class="controls-extra">
       <button id="btn-shuffle" class="btn-mode" onclick="toggleShuffle()">🔀 Ngẫu nhiên: Tắt</button>
       <button id="btn-repeat" class="btn-mode active" onclick="cycleRepeat()">🔁 Liên tục: Tất cả</button>
